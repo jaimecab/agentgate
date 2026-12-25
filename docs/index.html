@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgentGate — Verifiable 3-Tier Multi-Agent Orchestrator</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">ZYRELYX GLOBAL AI HACKATHON · LIVE OBSERVABILITY CONSOLE</div>
+        <h1>AgentGate</h1>
+        <p class="subtitle">Deterministic Script-First Pre-Filter · 2-Failure Escalation Circuit Breaker · Adversarial Anti-Slop Gate · SHA-256 Audit Receipt</p>
+      </div>
+      <div class="status-pill" id="overallBadge">READY</div>
+    </header>
+
+    <section class="panel controls">
+      <div class="control-group">
+        <label class="label">Dataset</label>
+        <div class="row">
+          <select id="datasetSize">
+            <option value="250" selected>250 synthetic GitHub issues (seed 20261225)</option>
+            <option value="500">500 synthetic GitHub issues (stress test)</option>
+            <option value="custom">Custom JSON array (paste below)</option>
+          </select>
+          <button id="runBtn" class="btn-primary">Run 3-Tier Pipeline</button>
+          <button id="downloadBtn" class="btn-secondary" disabled>Download Receipt JSON</button>
+        </div>
+        <textarea id="customJson" class="hidden" rows="5" placeholder='[{"repo":"org/repo","number":42,"title":"Fix retry loop","language":"TypeScript","reward_usd":300,"comments":1,"updated_at":"2026-12-24T10:00:00Z","labels":["verified-payout"]}]'></textarea>
+      </div>
+
+      <div class="control-group">
+        <label class="label">Fault Injection (Test Circuit Breaker &amp; Anti-Slop Gate)</label>
+        <div class="toggles">
+          <label class="toggle"><input type="radio" name="failures" value="0" checked /> 0 failures (clean)</label>
+          <label class="toggle"><input type="radio" name="failures" value="1" /> 1 failure (local retry)</label>
+          <label class="toggle"><input type="radio" name="failures" value="2" /> 2 failures (trip breaker)</label>
+          <label class="toggle"><input type="checkbox" id="injSecret" /> Leak secret token</label>
+          <label class="toggle"><input type="checkbox" id="injCrlf" /> Inject CRLF EOL</label>
+          <label class="toggle"><input type="checkbox" id="injDup" /> Duplicate symbol</label>
+          <label class="toggle"><input type="checkbox" id="injPath" /> Leak local path</label>
+        </div>
+      </div>
+    </section>
+
+    <section class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">Payload Compression</div>
+        <div class="kpi-value" id="kpiReduction">—</div>
+        <div class="kpi-sub" id="kpiBytes">Run pipeline to measure</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Est. Input Tokens</div>
+        <div class="kpi-value" id="kpiTokens">—</div>
+        <div class="kpi-sub" id="kpiRatio">Naive vs pre-filtered</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Cost / 100 Runs (@ $3/1M)</div>
+        <div class="kpi-value" id="kpiCost">—</div>
+        <div class="kpi-sub" id="kpiRuntime">Filter runtime: —</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Gate Decision</div>
+        <div class="kpi-value" id="kpiDecision">—</div>
+        <div class="kpi-sub" id="kpiChecks">Anti-Slop Gate checks</div>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Execution Trace</h2>
+          <span class="mono" id="traceCount">0 events</span>
+        </div>
+        <div id="barChart" class="chart-box"></div>
+        <ol id="traceList" class="trace-list"></ol>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Anti-Slop Gate Checks</h2>
+          <span class="mono" id="gateMeta">7 rules</span>
+        </div>
+        <div id="gateList" class="gate-list"></div>
+
+        <div class="receipt-box">
+          <div class="panel-head">
+            <h3>Signed Audit Receipt (SHA-256)</h3>
+            <span class="mono">agentgate-receipt-v1</span>
+          </div>
+          <div id="receiptHash" class="hash-line">—</div>
+          <pre id="receiptPreview" class="code-box">{}</pre>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>100% client-side execution (0 API keys required, zero external runtime dependencies).</span>
+      <a href="https://github.com/jaimecab/agentgate" target="_blank" rel="noreferrer">View Source on GitHub</a>
+    </footer>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

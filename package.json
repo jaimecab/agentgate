@@ -1,0 +1,22 @@
+{
+  "name": "agentgate",
+  "version": "1.0.0",
+  "description": "Verifiable 3-Tier Multi-Agent Orchestrator with deterministic pre-filtering, 2-failure escalation circuit breaker, anti-slop diff gate, and SHA-256 audit receipts.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/agentgate.test.mjs",
+    "demo": "node src/cli.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "ai-agents",
+    "orchestration",
+    "observability",
+    "circuit-breaker",
+    "audit-receipt",
+    "multi-agent"
+  ]
+}
